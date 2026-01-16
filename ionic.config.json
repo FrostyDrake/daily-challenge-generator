@@ -1,0 +1,7 @@
+{
+  "name": "daily-challenge-generator",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
