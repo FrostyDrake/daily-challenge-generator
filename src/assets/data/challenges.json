@@ -1,0 +1,74 @@
+[
+  {
+    "title": "10-minute stretch reset",
+    "description": "Stretch your neck, shoulders, back, and hamstrings for 10 minutes.",
+    "category": "Fitness",
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Hydration check-in",
+    "description": "Drink two full glasses of water within the next hour.",
+    "category": "Fitness",
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Deep focus sprint",
+    "description": "Do a 20-minute focus block with notifications off.",
+    "category": "Focus",
+    "difficulty": "Medium"
+  },
+  {
+    "title": "Inbox zero burst",
+    "description": "Clear or triage 10 emails without switching tasks.",
+    "category": "Focus",
+    "difficulty": "Medium"
+  },
+  {
+    "title": "Learn a micro-skill",
+    "description": "Watch a 5-10 minute tutorial and write down 3 key takeaways.",
+    "category": "Learning",
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Teach-back challenge",
+    "description": "Explain a concept you know well in 5 sentences.",
+    "category": "Learning",
+    "difficulty": "Medium"
+  },
+  {
+    "title": "Social spark",
+    "description": "Send a short check-in message to someone you have not spoken to in a while.",
+    "category": "Social",
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Gratitude share",
+    "description": "Tell someone one thing you appreciate about them today.",
+    "category": "Social",
+    "difficulty": "Medium"
+  },
+  {
+    "title": "Mindful reset",
+    "description": "Take 3 slow breaths and notice 5 things in your environment.",
+    "category": "Focus",
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Speed tidy",
+    "description": "Tidy a single surface or drawer for 7 minutes.",
+    "category": "Random",
+    "difficulty": "Easy"
+  },
+  {
+    "title": "Skill stretch",
+    "description": "Practice a skill for 20 minutes and note one improvement.",
+    "category": "Learning",
+    "difficulty": "Hard"
+  },
+  {
+    "title": "Surprise yourself",
+    "description": "Pick a new task from a different category and complete it today.",
+    "category": "Random",
+    "difficulty": "Hard"
+  }
+]

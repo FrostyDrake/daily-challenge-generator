@@ -35,3 +35,198 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+:root {
+  color: var(--ion-color-dark);
+  color-scheme: dark;
+  --ion-background-color: #0f1115;
+  --ion-text-color: #f3f5f7;
+  --ion-toolbar-background: #0f1115;
+  --ion-item-background: #171a21;
+  --ion-card-background: #171a21;
+  --ion-overlay-background-color: #171a21;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color: var(--ion-color-dark);
+    color-scheme: dark;
+    --ion-background-color: #0f1115;
+    --ion-text-color: #f3f5f7;
+    --ion-toolbar-background: #0f1115;
+    --ion-item-background: #171a21;
+    --ion-card-background: #171a21;
+    --ion-overlay-background-color: #171a21;
+  }
+}
+
+body {
+  font-family: var(--ion-font-family);
+  background: var(--app-background);
+}
+
+ion-content::part(background) {
+  background: var(--app-background);
+}
+
+ion-content {
+  color: var(--ion-text-color);
+}
+
+ion-card,
+ion-item,
+ion-list,
+ion-title,
+ion-label,
+ion-note {
+  color: var(--ion-text-color);
+}
+
+ion-note {
+  opacity: 0.7;
+}
+
+ion-list {
+  --background: #171a21;
+}
+
+ion-alert,
+ion-action-sheet,
+ion-popover {
+  --background: #171a21;
+  color: var(--ion-text-color);
+}
+
+ion-action-sheet .action-sheet-group {
+  background: #171a21;
+}
+
+ion-header,
+ion-toolbar {
+  --background: transparent;
+  --border-color: transparent;
+}
+
+ion-title {
+  font-family: var(--app-title-font);
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.page-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 18px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.section-title {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--app-muted);
+  margin: 0;
+}
+
+.hero-title {
+  margin: 6px 0 10px;
+  font-size: 2rem;
+  line-height: 1.1;
+  font-family: var(--app-title-font);
+  letter-spacing: -0.03em;
+}
+
+ion-card {
+  --background: var(--app-card);
+  border-radius: 22px;
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+  overflow: hidden;
+}
+
+ion-card-title {
+  font-family: var(--app-title-font);
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+}
+
+ion-button {
+  --border-radius: 14px;
+  text-transform: none;
+  font-weight: 600;
+}
+
+ion-badge {
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+ion-item {
+  --background: transparent;
+  --border-color: transparent;
+  --inner-border-width: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--app-pill);
+  font-size: 0.85rem;
+  color: var(--ion-color-primary);
+}
+
+.card-animate {
+  animation: riseIn 0.5s ease-out;
+}
+
+.list-animate {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes riseIn {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-animate,
+  .list-animate {
+    animation: none;
+  }
+}
+
+ion-tab-bar {
+  --background: #171a21;
+  border-radius: 20px;
+  margin: 10px 14px 18px;
+  padding: 6px 4px;
+  box-shadow: 0 18px 36px -30px rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--app-border);
+}
+
+ion-tab-button {
+  --color: var(--ion-color-medium);
+  --color-selected: var(--ion-color-primary);
+  font-weight: 600;
+}

@@ -1,17 +1,92 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+    <ion-title>Today</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  <ion-alert
+    [isOpen]="isConfirmOpen"
+    header="Refresh challenge?"
+    message="Are you sure you want to generate a new challenge?"
+    [buttons]="confirmButtons"
+    (didDismiss)="onAlertDismiss($event)"
+  ></ion-alert>
+
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
+      <ion-title size="large">Today</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <div class="page-shell">
+    <div>
+      <p class="section-title">Daily Focus</p>
+      <ion-text>
+        <h2 class="hero-title">Make progress in 10 minutes.</h2>
+      </ion-text>
+      <div class="pill">Shake to refresh</div>
+    </div>
+
+    <ion-button expand="block" (click)="loadNewChallenge()" [disabled]="isLoading">
+      New challenge
+    </ion-button>
+
+    <div class="loading" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <ion-text color="medium">Loading challenge...</ion-text>
+    </div>
+
+    <ion-card *ngIf="!isLoading && todayChallenge" class="card-animate">
+      <ion-card-header>
+        <ion-card-title>{{ todayChallenge.title }}</ion-card-title>
+        <ion-text color="medium">
+          {{ todayChallenge.category }} · {{ todayChallenge.difficulty }}
+        </ion-text>
+        <ion-badge color="success" *ngIf="todayChallenge.completedAt">
+          Completed
+        </ion-badge>
+      </ion-card-header>
+      <ion-card-content>{{ todayChallenge.description }}</ion-card-content>
+    </ion-card>
+
+    <ion-text color="danger" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </ion-text>
+
+    <ion-button
+      expand="block"
+      color="success"
+      (click)="completeTodayChallenge()"
+      [disabled]="!todayChallenge || isLoading || todayChallenge.completedAt"
+    >
+      Mark as completed
+    </ion-button>
+
+    <ion-text color="success" *ngIf="completionMessage === 'Challenge completed. Nice work!'">
+      <p>{{ completionMessage }}</p>
+    </ion-text>
+    <ion-text color="medium" *ngIf="completionMessage && completionMessage !== 'Challenge completed. Nice work!'">
+      <p>{{ completionMessage }}</p>
+    </ion-text>
+
+    <ion-card *ngIf="!isLoading" class="card-animate progress-card">
+      <ion-card-header>
+        <ion-card-title>Progress</ion-card-title>
+        <ion-text color="medium">Rank: {{ rankLabel }}</ion-text>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="progress-line">
+          <strong>Level {{ progress.level }}</strong>
+          <span>{{ xpToNext }} XP to next level</span>
+        </div>
+        <ion-progress-bar [value]="levelProgress"></ion-progress-bar>
+        <div class="progress-meta">
+          <p>XP {{ progress.xp }}</p>
+          <p>Streak {{ progress.streak }} day(s)</p>
+          <p>Completed today {{ progress.completionsToday }}</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
 </ion-content>

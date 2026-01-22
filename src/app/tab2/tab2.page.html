@@ -1,17 +1,64 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+    <ion-title>History</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
+      <ion-title size="large">History</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <div class="page-shell">
+    <div>
+      <p class="section-title">History</p>
+      <ion-text>
+        <h2 class="hero-title">Your past wins.</h2>
+      </ion-text>
+    </div>
+
+    <div class="loading" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <ion-text color="medium">Loading history...</ion-text>
+    </div>
+
+    <ion-text color="danger" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </ion-text>
+
+    <ion-text color="medium" *ngIf="!isLoading && !history.length">
+      <p>No challenges yet. Generate one on the Today tab.</p>
+    </ion-text>
+
+    <ion-list *ngIf="!isLoading && history.length" class="list-animate" lines="none">
+      <ion-item
+        button
+        detail
+        class="history-item"
+        *ngFor="let challenge of history"
+        (click)="selectChallenge(challenge)"
+        [class.selected]="selected?.id === challenge.id"
+      >
+        <ion-label>
+          <h2>{{ challenge.title }}</h2>
+          <p>{{ challenge.category }} · {{ challenge.difficulty }}</p>
+        </ion-label>
+        <ion-badge color="success" *ngIf="challenge.completedAt">Done</ion-badge>
+        <ion-note slot="end">{{ challenge.createdAt | date: 'short' }}</ion-note>
+      </ion-item>
+    </ion-list>
+
+    <ion-card *ngIf="selected" class="card-animate">
+      <ion-card-header>
+        <ion-card-title>{{ selected.title }}</ion-card-title>
+        <ion-text color="medium">
+          {{ selected.category }} · {{ selected.difficulty }}
+        </ion-text>
+        <ion-badge color="success" *ngIf="selected.completedAt">Completed</ion-badge>
+      </ion-card-header>
+      <ion-card-content>{{ selected.description }}</ion-card-content>
+    </ion-card>
+  </div>
 </ion-content>

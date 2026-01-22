@@ -1,0 +1,27 @@
+.card-animate ion-item {
+  --padding-start: 14px;
+  --inner-padding-end: 12px;
+  border-radius: 14px;
+  --background: #171a21;
+  cursor: pointer;
+}
+
+ion-select,
+ion-toggle {
+  font-weight: 600;
+}
+
+ion-select {
+  --placeholder-color: var(--ion-color-medium);
+  color: var(--ion-text-color);
+  --background: #171a21;
+}
+
+ion-select::part(text),
+ion-select::part(icon) {
+  color: var(--ion-text-color);
+}
+
+.settings-list {
+  background: #171a21;
+}

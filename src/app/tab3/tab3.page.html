@@ -1,17 +1,73 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+    <ion-title>Settings</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
+      <ion-title size="large">Settings</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <div class="page-shell">
+    <div>
+      <p class="section-title">Preferences</p>
+      <ion-text>
+        <h2 class="hero-title">Tune your challenge feed.</h2>
+      </ion-text>
+    </div>
+
+    <ion-card class="card-animate">
+      <ion-list lines="none" class="settings-list">
+        <ion-item button detail="false" (click)="openSelect(categorySelect)">
+          <ion-label>Category</ion-label>
+          <ion-select
+            interface="alert"
+            #categorySelect
+            [(ngModel)]="settings.category"
+            (ionChange)="onSettingsChange()"
+            [disabled]="isLoading"
+            (click)="$event.stopPropagation()"
+          >
+            <ion-select-option value="Fitness">Fitness</ion-select-option>
+            <ion-select-option value="Focus">Focus</ion-select-option>
+            <ion-select-option value="Learning">Learning</ion-select-option>
+            <ion-select-option value="Social">Social</ion-select-option>
+            <ion-select-option value="Random">Random</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item button detail="false" (click)="openSelect(difficultySelect)">
+          <ion-label>Difficulty</ion-label>
+          <ion-select
+            interface="alert"
+            #difficultySelect
+            [(ngModel)]="settings.difficulty"
+            (ionChange)="onSettingsChange()"
+            [disabled]="isLoading"
+            (click)="$event.stopPropagation()"
+          >
+            <ion-select-option value="Easy">Easy</ion-select-option>
+            <ion-select-option value="Medium">Medium</ion-select-option>
+            <ion-select-option value="Hard">Hard</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Shake detection</ion-label>
+          <ion-toggle
+            [(ngModel)]="settings.shakeEnabled"
+            (ionChange)="onSettingsChange()"
+            [disabled]="isLoading"
+          ></ion-toggle>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
+    <ion-text color="success" *ngIf="savedMessage">
+      <p>{{ savedMessage }}</p>
+    </ion-text>
+  </div>
 </ion-content>

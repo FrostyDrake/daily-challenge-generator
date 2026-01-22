@@ -1,0 +1,24 @@
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+ion-item.selected {
+  --background: rgba(31, 79, 255, 0.08);
+  border-radius: 16px;
+}
+
+.history-item {
+  padding: 8px 4px;
+  border-radius: 16px;
+  margin-bottom: 6px;
+  --background: rgba(255, 255, 255, 0.7);
+  --ion-item-color: var(--ion-color-dark);
+  box-shadow: 0 12px 30px -24px rgba(12, 16, 27, 0.45);
+}
+
+ion-card {
+  --background: #171a21;
+}
